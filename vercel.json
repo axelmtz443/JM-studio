@@ -1,0 +1,8 @@
+{
+  "redirects": [{
+    "source": "/:path*",
+    "has": [{"type":"host","value":"jm-studio-sand.vercel.app"}],
+    "destination": "https://jessicamarvillastudio.vercel.app/:path*",
+    "permanent": true
+  }]
+}

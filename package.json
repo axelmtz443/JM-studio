@@ -1,0 +1,20 @@
+{
+  "name": "jm-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@lucide/astro": "^1.95.0",
+    "astro": "^7.5.3"
+  }
+}

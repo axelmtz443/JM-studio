@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets'
+import jessica from '../assets/jessica.jpg'
+import formacion from '../assets/formacion.jpg'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import '@fontsource/dm-sans/latin-400.css'
+import '@fontsource/dm-sans/latin-500.css'
+import {CalendarDays, ArrowDown, ArrowLeft, ArrowRight, Menu, MapPin, Navigation, HeartHandshake, Sparkles, Leaf, Pause, Play} from '@lucide/astro'
+import '../style.css'
+const cita='https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. Me gustaría agendar una cita. ¿Qué horarios tienes disponibles?')
+const domicilio='Calle Federación 2776, Colonia Jardines de Guadalupe'
+const ciudad='Guadalajara, Jalisco'
+// Google Maps registra el número 2776 en Libertad. Usar la ficha del inmueble.
+const destino='20.6720997,-103.2980271'
+const lugar='ChIJ-fsLVmKxKIQRfUhGkj2-szI'
+const ventajas=[
+ [HeartHandshake,'Atención personalizada','Escuchamos lo que buscas y resolvemos tus dudas antes de empezar.'],
+ [Leaf,'Diseño natural','Elegimos contigo la forma y el acabado que mejor van con tus facciones.'],
+ [Sparkles,'Cuidado y seguimiento','Te explicamos los cuidados de tu servicio y seguimos en contacto después de tu cita.']
+] as const
+const servicios=[
+ {
+  title:'Micropigmentación de cejas',img:jessica,alt:'Jessica trabajando en el diseño de cejas de una clienta',
+  body:'¿Qué parte de tu ceja retocas cada mañana? Partimos de ahí para elegir la forma, el tono y la técnica contigo.',
+  preguntas:[
+   ['Microblading · Pelo a pelo', 'Si sueles rellenar pequeños huecos con lápiz, podemos dibujar trazos finos con una herramienta manual siguiendo la dirección de tu vello.'],
+   ['Técnica híbrida · Trazos y sombra', 'Combinamos trazos individuales con sombra suave. Por ejemplo, podemos conservar un inicio ligero y dar más definición al arco y la cola.'],
+   ['Powder Brows · Efecto empolvado', 'Si te gusta cómo se ven tus cejas con un toque de sombra, el punteado de pigmento o microshading permite graduar el color y dejar los bordes suaves.'],
+   ['¿Y si ya tengo pigmento?', 'Revisamos el color que queda, el diseño anterior y tu piel. Si el fondo es muy intenso, los trazos finos podrían perderse. Te explicamos qué opciones hay y si conviene esperar.']
+  ],
+  cta:'Valorar mis cejas',mensaje:'Me gustaría una valoración de cejas. ¿Qué técnicas tienen disponibles?'
+ },
+ {
+  title:'Pestañas 1x1',img:'/pestanas-magnific.webp',alt:'Aplicación de extensiones de pestañas con pinzas en primer plano',
+  body:'Una extensión por cada pestaña natural que trabajamos. Elegimos el largo y la curva para conseguir ese efecto de rímel que te gusta.',
+  preguntas:[
+   ['¿Qué tan naturales se pueden ver?', 'Elegimos el largo, el grosor y la curva según tus pestañas y el efecto que buscas. Podemos combinar varias longitudes para dar protagonismo al centro del ojo o al extremo exterior.'],
+   ['¿Cuál es la diferencia entre 1x1 y volumen?', 'En la técnica clásica usamos una extensión por pestaña, así que la densidad depende de tu base natural. En volumen se aplican abanicos de varias fibras finas. La técnica híbrida alterna extensiones individuales y abanicos.'],
+   ['¿Cómo las cuido y cuándo vuelvo?', 'Límpialas con suavidad siguiendo las indicaciones de tu cita. Evita frotarlas o tirar de ellas. Al renovarse tus pestañas naturales, también se desprenden las extensiones. Cuando notes espacios, podemos valorar un relleno.'],
+   ['¿Y si tengo ojos sensibles?', 'Cuéntanos antes de agendar si has tenido molestias o reacciones a adhesivos. Si tienes irritación activa o antecedentes de alergia al pegamento, consulta con un profesional de salud ocular antes de la aplicación.']
+  ],
+  cta:'Agendar pestañas 1x1',mensaje:'Quiero agendar una cita de pestañas 1x1. ¿Qué horarios tienen disponibles?'
+ }
+]
+const muestras = import.meta.glob('../resenas.local*.json', {eager:true, import:'default'})
+const opiniones: string[][] = import.meta.env.DEV ? Object.values(muestras).flat() as string[][] : []
+const enlaces = ['Inicio','Servicios','Resultados',...(opiniones.length ? ['Reseñas'] : []),'Ubicación']
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Jessica Marvilla Studio | Cejas, pestañas y labios en {ciudad}</title>
+<meta name="description" content={'Diseño de cejas, microblading, técnica híbrida, Powder Brows, pestañas 1x1 y Acuarela Lips en '+ciudad+'. Agenda una cita con Jessica Marvilla Studio.'}/>
+</head>
+<body>
+<header>
+<a href="#inicio"><img class="logo" src="/logo.png" alt="Jessica Marvilla Studio"/></a>
+<nav id="links">{enlaces.map((label)=><a href={'#'+label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}>{label}</a>)}</nav>
+<a class="btn" href={cita}><CalendarDays size={17}/>Agendar cita</a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menú"><Menu/></button>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="copy">
+<small>Cejas · Pestañas · Labios</small>
+<h1>Tu mirada,<br/><em>tu esencia.</em></h1>
+<p>Ahorra tiempo cada mañana con unas cejas que enmarcan tu mirada y conservan tu expresión natural.</p>
+<div class="actions"><a class="btn" href={cita}>Agendar mi cita <ArrowRight size={19}/></a><a href="#servicios">Ver servicios <ArrowDown size={16}/></a></div>
+</div>
+<img class="hero-photo" src="/hero-estudio.webp" fetchpriority="high" alt="Aplicación de pigmento en la ceja con una herramienta de microblading"/>
+</section>
+<div class="benefits">{ventajas.map(([Icon,title,body])=><article><Icon size={36} stroke-width={1.25}/><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
+<section id="servicios">
+<small>Servicios</small><h2>¿Qué quieres <em>realzar?</em></h2>
+<div class="techniques">{servicios.map(({title,img,alt,body,preguntas,cta,mensaje})=><div>
+<div class="detail"><Image src={img} width={960} height={680} alt={alt} loading="lazy"/></div>
+<h3>{title}</h3><p>{body}</p>
+<div class="guide">{preguntas.map(([question,answer])=>
+ <details><summary>{question}</summary><p>{answer}</p></details>
+)}</div>
+<a class="btn" href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. '+mensaje)}>{cta} <ArrowRight size={18}/></a>
+</div>)}</div>
+<div class="lips">
+<h3>Acuarela Lips</h3><p>Un toque de color en los labios con un acabado translúcido. Elegimos el tono a partir de tu color natural y la intensidad que buscas.</p>
+<a href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. Me interesa la micropigmentación de labios Acuarela Lips. ¿Podemos agendar una valoración?')}>Consultar por labios <ArrowRight size={18}/></a>
+</div>
+</section>
+<section id="resultados">
+<div><small>Resultados</small><h2>Antes y <em>después</em></h2>
+<p>Un arco más definido o una cola más suave pueden cambiar cómo se enmarca tu mirada. Mira cómo se adapta el diseño a dos rostros distintos.</p>
+<p>El tono puede aclararse al cicatrizar. En cada video puedes ver el trabajo completo.</p></div>
+<div class="cases">
+{['DfN3myEy4BQ','DfN3J3Yyws6'].map((id,i)=><a href={'https://www.instagram.com/jessicamarvillabrows/reel/'+id+'/'} target="_blank" rel="noopener" aria-label={'Ver comparativa de cejas '+(i+1)+' en Instagram'}>
+<img src={'/'+(i+1)+'.jpg'} alt="Comparativa de cejas publicada por Jessica" width="337" height="543" loading="lazy"/>
+<span>Ver reel <ArrowRight size={16}/></span></a>)}
+</div>
+</section>
+<section class="about split">
+<Image src={formacion} alt="Entrega de diploma durante la formación de Jessica" width={820} loading="lazy"/>
+<div><small>Sobre mí</small><h2>Soy <em>Jessica Marvilla</em></h2>
+<p>Me formé en Sandy Padilla Academy. En cada cita empiezo por escucharte. Quiero saber qué te gusta de tus cejas y qué te gustaría cambiar.</p>
+<p>Antes de aplicar pigmento, te muestro el diseño en el espejo. Juntas ajustamos el grosor, el arco y el tono hasta que te sientas cómoda con la propuesta.</p>
+<a href="https://www.instagram.com/jessicamarvillabrows/" target="_blank" rel="noopener">Conoce mi trabajo en Instagram <ArrowRight size={17}/></a></div>
+</section>
+{opiniones.length > 0 && <section id="resenas" aria-label="Reseñas">
+<h2>En sus <em>palabras</em></h2>
+<div class="quotes" tabindex="0" aria-label="Opiniones" role="group">{opiniones.map(([name,quote])=><blockquote><span aria-label="5 estrellas">★★★★★</span><p>“{quote}”</p>{name}</blockquote>)}</div>
+<div class="controls">
+<button aria-label="Reseña anterior"><ArrowLeft size={19}/></button>
+{opiniones.map((_,i)=><button class="dot" aria-current={i===0?'true':'false'} aria-label={'Reseña '+(i+1)}></button>)}
+<button aria-label="Reseña siguiente"><ArrowRight size={19}/></button>
+<button id="auto" aria-label="Pausar reseñas"><Pause size={16}/><Play size={16}/></button>
+</div>
+</section>}
+<section id="ubicacion" class="split">
+<div><small>Ubicación</small><h2>Cómo <em>llegar</em></h2><p><MapPin size={18}/>{domicilio}<br/>{ciudad}</p><div class="map-links"><a class="btn" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino)+'&destination_place_id='+lugar} target="_blank" rel="noopener"><Navigation size={17}/>Ver rutas</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar} target="_blank" rel="noopener">Abrir en Maps</a></div></div>
+<iframe loading="lazy" title="Mapa de Jessica Marvilla Studio" src={'https://maps.google.com/maps?q='+destino+'&z=19&output=embed'}></iframe>
+</section>
+</main>
+<footer><img class="logo" src="/logo.png" alt="Jessica Marvilla Studio"/><a href={cita}>+52 33 1584 3753</a><a href="https://instagram.com/jessicamarvillabrows">@jessicamarvillabrows</a></footer>
+<a class="wa" href={cita} aria-label="Contactar por WhatsApp"><svg width="31" height="31" viewBox="0 0 32 32" fill="white"><path fill="none" stroke="white" stroke-width="2.3" d="M5 22.5A13 13 0 1 1 10 27.5L3 29.4Z"/><path d="M10 9q2-1 2.5.5l1.4 3q.3.6-1 2t4.6 5q.7.4 1.4-.6l1-1.2q.4-.4 1.2 0l3 1.5q.6.4 0 2t-3.6 2Q14 23 9 15q-2-4 1-6"/></svg></a>
+<script>
+const links=document.querySelectorAll<HTMLAnchorElement>('nav a')
+const sections=Array.from(links,link=>document.querySelector<HTMLElement>(link.hash)!)
+function highlight(){
+ const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3
+ const index=atEnd?sections.length-1:sections.reduce((active,section,i)=>
+   section.getBoundingClientRect().top<window.innerHeight*.35?i:active,0)
+ links.forEach((link,i)=>link.classList.toggle('current',index===i))
+}
+highlight()
+window.addEventListener('scroll',highlight,{passive:true})
+const reveal=new IntersectionObserver(entries=>{
+ for(const entry of entries) if(entry.isIntersecting){
+  entry.target.classList.add('visible')
+  reveal.unobserve(entry.target)
+ }
+},{threshold:.08})
+document.querySelectorAll('.benefits article,.techniques>div,#servicios h2,#ubicacion>div').forEach(item=>reveal.observe(item))
+if(document.querySelector('.quotes')){
+const track=document.querySelector<HTMLElement>('.quotes')!
+const dots=document.querySelectorAll('.dot')
+const auto=document.querySelector('#auto')!
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let running=!reduced.matches
+let timer:number
+function current(){return Math.round(track.scrollLeft/track.clientWidth)}
+function go(index:number){
+ track.scrollTo({left:((index+dots.length)%dots.length)*track.clientWidth,behavior:reduced.matches?'instant':'smooth'})
+ schedule()
+}
+function schedule(){
+ clearTimeout(timer)
+ auto.classList.toggle('paused',!running)
+ auto.setAttribute('aria-label',running?'Pausar reseñas':'Reanudar reseñas')
+ if(running&&!(matchMedia('(hover:hover)').matches&&track.matches(':hover'))&&!track.matches(':focus-visible, :active')&&!document.hidden)
+   timer=window.setTimeout(()=>go(current()+1),5000)
+}
+track.addEventListener('scroll',()=>{
+ dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===current())))
+ schedule()
+})
+for(const event of ['mouseenter','mouseleave','focus','blur','touchend']) track.addEventListener(event,schedule)
+document.addEventListener('visibilitychange',schedule)
+track.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  go(current()+(e.key==='ArrowRight'?1:-1))
+ }
+})
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>go(i)))
+document.querySelector('.controls button')!.addEventListener('click',()=>go(current()-1))
+auto.previousElementSibling!.addEventListener('click',()=>go(current()+1))
+auto.addEventListener('click',()=>{running=!running;schedule()})
+schedule()
+}
+const menu=document.querySelector('#menu')!
+function toggle(open:boolean){
+ document.querySelector('nav')!.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+}
+document.addEventListener('click',e=>toggle(menu.contains(e.target as Node)&&menu.getAttribute('aria-expanded')!=='true'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+</script>
+</body></html>

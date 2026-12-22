@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.vercel/
+.env*
+*.pdf
+*.zip
+instagram/
+logos png/
+TECNICAS.md
+src/resenas.local.json

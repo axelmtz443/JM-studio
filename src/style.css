@@ -149,3 +149,13 @@ h1{font-size:clamp(44px,9svh,60px)}
 .lips{flex-direction:column;align-items:start;gap:16px}
 .about img{height:auto;aspect-ratio:1.15}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa { animation: whatsapp-bounce 8s ease-in-out 2s infinite }
+  .wa:is(:hover, :focus, :active) { animation: none }
+  @keyframes whatsapp-bounce {
+    0%, 6%, 11%, 100% { translate: 0 0 }
+    3% { translate: 0 -12px }
+    8.5% { translate: 0 -5px }
+  }
+}

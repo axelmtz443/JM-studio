@@ -50,7 +50,7 @@ const marca = 'Jessica Marvilla Studio'
 const titulo = 'Micropigmentación en Guadalajara | Jessica Marvilla Studio'
 const descripcion = 'Microblading, técnica híbrida, Powder Brows, pestañas 1x1 y Acuarela Lips en Guadalajara. Agenda tu valoración con Jessica por WhatsApp.'
 const url = new URL('/', Astro.site).href
-const portada = new URL('/jessica-marvilla-studio.jpg', url).href
+const portada = new URL('/jessica-marvilla-retrato.jpg', url).href
 const negocio = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
@@ -96,11 +96,12 @@ const negocio = {
 <meta property="og:image" content={portada}/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Jessica Marvilla Studio, micropigmentación de cejas en Guadalajara"/>
+<meta property="og:image:alt" content="Jessica junto al logotipo de Jessica Marvilla Studio"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content={titulo}/>
 <meta name="twitter:description" content={descripcion}/>
 <meta name="twitter:image" content={portada}/>
+<meta name="twitter:image:alt" content="Jessica junto al logotipo de Jessica Marvilla Studio"/>
 <script type="application/ld+json" set:html={JSON.stringify(negocio)}></script>
 </head>
 <body>

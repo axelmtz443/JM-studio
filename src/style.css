@@ -23,7 +23,7 @@ p{color:#624b3d;margin:0}
 .copy p{font-size:clamp(17px,1.33vw,22px);max-width:25em}
 .actions{gap:32px;margin-top:36px}
 .actions .btn{padding:17px 28px;gap:18px}
-.hero-photo{width:68%;height:100%;position:absolute;right:0;top:0;object-fit:cover;object-position:60% 30%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0002 15%,#000b 37%,black 57%)}
+.hero-photo{width:100%;height:100%;position:absolute;right:0;top:0;object-fit:cover;object-position:68% top;z-index:-1;mask-image:linear-gradient(90deg,#0003,#0006 32%,black 59%)}
 .hero{position:relative}
 .benefits,.techniques{display:grid;grid-template-columns:repeat(3,1fr)}
 .benefits{padding:52px 6.5%;border-bottom:1px solid var(--line)}
@@ -80,10 +80,10 @@ article{display:block}.benefits{padding:36px 4%}.split{padding:7% 5%}
 header{height:70px;gap:14px}.logo{width:min(43vw,176px)}header .btn{margin-left:auto;font-size:13px;padding:11px 15px}header .btn svg{display:none}
 #menu{display:flex}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:var(--paper);padding:24px 6%;box-shadow:0 10px 15px #56311d11}
 .hero,.split,.benefits,.techniques{grid-template-columns:1fr}
-.hero{min-height:calc(100svh - 70px);grid-template-rows:auto 1fr;align-items:start}.copy{width:100%;padding:clamp(22px,5svh,55px) 6% 0}small{font-size:10px;gap:10px}small:before{width:29px}
+.hero{min-height:calc(100svh - 70px);grid-template-rows:auto minmax(290px,1fr);align-items:start}.copy{width:100%;padding:clamp(22px,5svh,55px) 6% 0}small{font-size:10px;gap:10px}small:before{width:29px}
 h1{font-size:clamp(64px,16.7vw,89px);margin:23px 0 20px}
 .copy p{font-size:16px}.actions{margin-top:25px;gap:5vw}.actions a{font-size:14px;gap:6px}.actions .btn{gap:10px;padding:14px 17px}
-.hero-photo{grid-row:2;top:-28px;width:100%;height:calc(100% + 28px);mask-image:linear-gradient(transparent,black 31%);object-position:68% 28%}.techniques{gap:36px}
+.hero-photo{grid-row:2;top:0;width:100%;height:100%;mask-image:linear-gradient(transparent,black 10%);object-position:94% top}.techniques{gap:36px}
 .benefits,.split,#resenas{padding:44px 6%;gap:26px}
 article{display:flex;padding:0}article+article{border:0;border-top:1px solid var(--line);padding-top:24px}
 article p{max-width:none;margin-top:6px}

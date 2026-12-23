@@ -23,7 +23,7 @@ p{color:#624b3d;margin:0}
 .copy p{font-size:clamp(17px,1.33vw,22px);max-width:25em}
 .actions{gap:32px;margin-top:36px}
 .actions .btn{padding:17px 28px;gap:18px}
-.hero-photo{width:100%;height:100%;position:absolute;right:0;top:0;object-fit:cover;object-position:68% top;z-index:-1;mask-image:linear-gradient(90deg,#0003,#0006 32%,black 59%)}
+.hero-photo{width:100%;height:100%;position:absolute;right:0;top:0;object-fit:cover;object-position:var(--portrait-position);z-index:-2;mask-image:linear-gradient(90deg,#0003,#0006 32%,black 59%)}
 .hero{position:relative}
 .benefits,.techniques{display:grid;grid-template-columns:repeat(3,1fr)}
 .benefits{padding:52px 6.5%;border-bottom:1px solid var(--line)}
@@ -83,7 +83,7 @@ header{height:70px;gap:14px}.logo{width:min(43vw,176px)}header .btn{margin-left:
 .hero{min-height:calc(100svh - 70px);grid-template-rows:auto minmax(290px,1fr);align-items:start}.copy{width:100%;padding:clamp(22px,5svh,55px) 6% 0}small{font-size:10px;gap:10px}small:before{width:29px}
 h1{font-size:clamp(64px,16.7vw,89px);margin:23px 0 20px}
 .copy p{font-size:16px}.actions{margin-top:25px;gap:5vw}.actions a{font-size:14px;gap:6px}.actions .btn{gap:10px;padding:14px 17px}
-.hero-photo{grid-row:2;top:0;width:100%;height:100%;mask-image:linear-gradient(transparent,black 10%);object-position:94% top}.techniques{gap:36px}
+.hero-photo{grid-row:2;top:0;width:100%;height:100%;mask-image:linear-gradient(transparent,black 10%);object-position:var(--portrait-position)}.techniques{gap:36px}
 .benefits,.split,#resenas{padding:44px 6%;gap:26px}
 article{display:flex;padding:0}article+article{border:0;border-top:1px solid var(--line);padding-top:24px}
 article p{max-width:none;margin-top:6px}
@@ -156,18 +156,20 @@ h1{font-size:clamp(44px,9svh,60px)}
   }
 }
 
-/* El fondo y el recorte comparten la geometría de la foto original. */
-.hero-photo.backdrop{z-index:-3}
-.hero-photo.portrait{
-  mask-image:url('/silueta-jessica.svg'),linear-gradient(90deg,#0003,#0006 32%,black 59%);
-  mask-size:cover,100% 100%;
-  mask-position:68% top,center;
+/* El recorte utiliza el mismo rectángulo y el mismo anclaje que la foto. */
+.hero{--portrait-position:68% top}
+.plasma-cutout{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  mask-image:linear-gradient(black,black),url('/silueta-jessica.svg?v=2');
+  mask-size:100% 100%,cover;
+  mask-position:center,var(--portrait-position);
   mask-repeat:no-repeat;
-  mask-composite:intersect;
+  mask-composite:exclude;
 }
 @media(max-width:820px){
-  .hero-photo.portrait{
-    mask-image:url('/silueta-jessica.svg'),linear-gradient(transparent,black 10%);
-    mask-position:94% top,center;
-  }
+  .hero{--portrait-position:94% top}
+  .plasma-cutout{grid-row:2}
 }

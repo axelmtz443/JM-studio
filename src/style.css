@@ -161,7 +161,7 @@ h1{font-size:clamp(44px,9svh,60px)}
 .detail{overflow:hidden;position:relative;height:100%;max-height:610px;min-height:400px}
 .detail img{position:absolute;inset:0}
 .techniques>div:nth-child(even) .detail{grid-column:2;grid-row:1}
-.techniques>div:nth-child(2) img{object-position:61% center}
+.techniques>div:nth-child(2) img{object-position:9% 65%}
 .service-copy{padding:12px 0}
 #resultados{display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center;background:#f6e9d9;padding:6% 7%}
 #resultados p+p{margin-top:16px}

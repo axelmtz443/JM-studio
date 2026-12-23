@@ -48,7 +48,7 @@ const opiniones: string[][] = import.meta.env.DEV ? Object.values(muestras).flat
 const enlaces = ['Inicio','Servicios','Resultados',...(opiniones.length ? ['Reseñas'] : []),'Ubicación']
 const marca = 'Jessica Marvilla Studio'
 const titulo = 'Micropigmentación en Guadalajara | Jessica Marvilla Studio'
-const descripcion = 'Microblading, técnica híbrida, Powder Brows, pestañas 1x1 y Acuarela Lips en Guadalajara. Agenda tu valoración con Jessica por WhatsApp.'
+const descripcion = 'Microblading, técnica híbrida, Powder Brows y pestañas 1x1 en Guadalajara. Agenda tu valoración con Jessica por WhatsApp.'
 const url = new URL('/', Astro.site).href
 const portada = new URL('/jessica-marvilla-retrato.jpg', url).href
 const negocio = {
@@ -68,7 +68,7 @@ const negocio = {
     longitude: Number(destino.split(',')[1])
   },
   hasMap: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar,
-  makesOffer: ['Microblading','Técnica híbrida de cejas','Powder Brows','Pestañas 1x1','Acuarela Lips'].map(name=>({
+  makesOffer: ['Microblading','Técnica híbrida de cejas','Powder Brows','Pestañas 1x1'].map(name=>({
     '@type':'Offer', itemOffered:{'@type':'Service',name}
   }))
 }
@@ -114,7 +114,6 @@ const negocio = {
 <main id="inicio">
 <section class="hero">
 <div class="copy">
-<small>Cejas · Pestañas · Labios</small>
 <h1>Tu mirada,<br/><em>tu esencia.</em></h1>
 <p>Ahorra tiempo cada mañana con unas cejas que enmarcan tu mirada y conservan tu expresión natural.</p>
 <div class="actions"><a class="btn" href={cita}>Agendar mi cita <ArrowRight size={19}/></a><a href="#servicios">Ver servicios <ArrowDown size={16}/></a></div>
@@ -132,10 +131,6 @@ const negocio = {
 )}</div>
 <a class="btn" href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. '+mensaje)}>{cta} <ArrowRight size={18}/></a>
 </div>)}</div>
-<div class="lips">
-<h3>Acuarela Lips</h3><p>Un toque de color en los labios con un acabado translúcido. Elegimos el tono a partir de tu color natural y la intensidad que buscas.</p>
-<a href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. Me interesa la micropigmentación de labios Acuarela Lips. ¿Podemos agendar una valoración?')}>Consultar por labios <ArrowRight size={18}/></a>
-</div>
 </section>
 <section id="resultados">
 <div><small>Resultados</small><h2>Antes y <em>después</em></h2>

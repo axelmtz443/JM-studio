@@ -155,3 +155,19 @@ h1{font-size:clamp(44px,9svh,60px)}
     8.5% { translate: 0 -5px }
   }
 }
+
+/* El fondo y el recorte comparten la geometría de la foto original. */
+.hero-photo.backdrop{z-index:-3}
+.hero-photo.portrait{
+  mask-image:url('/silueta-jessica.svg'),linear-gradient(90deg,#0003,#0006 32%,black 59%);
+  mask-size:cover,100% 100%;
+  mask-position:68% top,center;
+  mask-repeat:no-repeat;
+  mask-composite:intersect;
+}
+@media(max-width:820px){
+  .hero-photo.portrait{
+    mask-image:url('/silueta-jessica.svg'),linear-gradient(transparent,black 10%);
+    mask-position:94% top,center;
+  }
+}

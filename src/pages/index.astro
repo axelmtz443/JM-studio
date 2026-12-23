@@ -1,4 +1,5 @@
 ---
+import HeroFlow from '../components/HeroFlow.astro'
 import { Image } from 'astro:assets'
 import jessica from '../assets/jessica.jpg'
 import formacion from '../assets/formacion.jpg'
@@ -118,7 +119,9 @@ const negocio = {
 <p>Ahorra tiempo cada mañana con unas cejas que enmarcan tu mirada y conservan tu expresión natural.</p>
 <div class="actions"><a class="btn" href={cita}>Agendar mi cita <ArrowRight size={19}/></a><a href="#servicios">Ver servicios <ArrowDown size={16}/></a></div>
 </div>
-<img class="hero-photo" src="/jessica-hero.webp" fetchpriority="high" alt="Jessica, especialista en micropigmentación de cejas"/>
+<img class="hero-photo backdrop" src="/jessica-hero.webp" alt="" aria-hidden="true"/>
+<HeroFlow />
+<img class="hero-photo portrait" src="/jessica-hero.webp" fetchpriority="high" alt="Jessica, especialista en micropigmentación de cejas"/>
 </section>
 <div class="benefits">{ventajas.map(([Icon,title,body])=><article><Icon size={36} stroke-width={1.25}/><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
 <section id="servicios">

@@ -7,7 +7,7 @@ import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/dm-sans/latin-400.css'
 import '@fontsource/dm-sans/latin-500.css'
-import {CalendarDays, ArrowDown, ArrowLeft, ArrowRight, Menu, MapPin, Navigation, HeartHandshake, Sparkles, Leaf, Pause, Play} from '@lucide/astro'
+import {Phone, CalendarDays, ArrowDown, ArrowLeft, ArrowRight, Menu, MapPin, Navigation, HeartHandshake, Sparkles, Leaf, Pause, Play} from '@lucide/astro'
 import '../style.css'
 const cita='https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. Me gustaría agendar una cita. ¿Qué horarios tienes disponibles?')
 const domicilio='Calle Federación 2776, Colonia Jardines de Guadalupe'
@@ -42,14 +42,26 @@ const servicios=[
    ['¿Y si tengo ojos sensibles?', 'Cuéntanos antes de agendar si has tenido molestias o reacciones a adhesivos. Si tienes irritación activa o antecedentes de alergia al pegamento, consulta con un profesional de salud ocular antes de la aplicación.']
   ],
   cta:'Agendar pestañas 1x1',mensaje:'Quiero agendar una cita de pestañas 1x1. ¿Qué horarios tienen disponibles?'
+ },
+ {
+  title:'Acuarela Lips',img:'/acuarela.webp',alt:'Detalle del color en los labios tras una micropigmentación labial',
+  body:'Un toque de color con efecto translúcido. Con la micropigmentación labial damos definición al contorno y buscamos un tono uniforme que se vea natural.',
+  preguntas:[
+   ['¿Cómo elegimos el tono?', 'Partimos del color natural de tus labios y de la intensidad que te gusta. Puedes traer tu labial favorito como referencia para elegir juntas el matiz.'],
+   ['¿Queda como un labial mate?', 'El acabado es más ligero y deja ver la textura de tus labios. Si te gusta el efecto de una tinta suave, esta técnica puede ser para ti.'],
+   ['¿Cambia la forma de mis labios?', 'Trabajamos sobre tu contorno natural. El color ayuda a definir el borde, sin añadir volumen.'],
+   ['¿Qué pasa después de la cita?', 'El color puede verse más intenso al principio. Te explico cómo cuidar tus labios y, una vez que cicatricen, revisamos juntas el tono y si hace falta un retoque.']
+  ],
+  cta:'Consultar Acuarela Lips',mensaje:'Me interesa Acuarela Lips. ¿Podemos agendar una valoración?'
  }
 ]
+const instagram='https://www.instagram.com/jessicamarvillabrows/'
 const muestras = import.meta.glob('../resenas.local*.json', {eager:true, import:'default'})
 const opiniones: string[][] = import.meta.env.DEV ? Object.values(muestras).flat() as string[][] : []
 const enlaces = ['Inicio','Servicios','Resultados',...(opiniones.length ? ['Reseñas'] : []),'Ubicación']
 const marca = 'Jessica Marvilla Studio'
 const titulo = 'Micropigmentación en Guadalajara | Jessica Marvilla Studio'
-const descripcion = 'Microblading, técnica híbrida, Powder Brows y pestañas 1x1 en Guadalajara. Agenda tu valoración con Jessica por WhatsApp.'
+const descripcion = 'Microblading, técnica híbrida, Powder Brows, pestañas 1x1 y Acuarela Lips en Guadalajara. Agenda tu valoración con Jessica por WhatsApp.'
 const url = new URL('/', Astro.site).href
 const portada = new URL('/jessica-marvilla-retrato.jpg', url).href
 const negocio = {
@@ -69,7 +81,7 @@ const negocio = {
     longitude: Number(destino.split(',')[1])
   },
   hasMap: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar,
-  makesOffer: ['Microblading','Técnica híbrida de cejas','Powder Brows','Pestañas 1x1'].map(name=>({
+  makesOffer: ['Microblading','Técnica híbrida de cejas','Powder Brows','Pestañas 1x1','Acuarela Lips'].map(name=>({
     '@type':'Offer', itemOffered:{'@type':'Service',name}
   }))
 }
@@ -124,24 +136,27 @@ const negocio = {
 </section>
 <div class="benefits">{ventajas.map(([Icon,title,body])=><article><Icon size={36} stroke-width={1.25}/><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
 <section id="servicios">
-<small>Servicios</small><h2>¿Qué quieres <em>realzar?</em></h2>
+<small>Servicios</small><h2>Cejas, pestañas <em>y labios</em></h2>
 <div class="techniques">{servicios.map(({title,img,alt,body,preguntas,cta,mensaje})=><div>
-<div class="detail"><Image src={img} width={960} height={680} alt={alt} loading="lazy"/></div>
-<h3>{title}</h3><p>{body}</p>
+<div class="detail"><Image src={img} width={960} height={960} alt={alt} loading="lazy"/></div>
+<div class="service-copy"><h3>{title}</h3><p>{body}</p>
 <div class="guide">{preguntas.map(([question,answer])=>
  <details><summary>{question}</summary><p>{answer}</p></details>
 )}</div>
-<a class="btn" href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. '+mensaje)}>{cta} <ArrowRight size={18}/></a>
+<a class="btn" href={'https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. '+mensaje)}>{cta} <ArrowRight size={18}/></a></div>
 </div>)}</div>
 </section>
 <section id="resultados">
 <div><small>Resultados</small><h2>Antes y <em>después</em></h2>
-<p>Un arco más definido o una cola más suave pueden cambiar cómo se enmarca tu mirada. Mira cómo se adapta el diseño a dos rostros distintos.</p>
-<p>El tono puede aclararse al cicatrizar. En cada video puedes ver el trabajo completo.</p></div>
-<div class="cases">
-{['DfN3myEy4BQ','DfN3J3Yyws6'].map((id,i)=><a href={'https://www.instagram.com/jessicamarvillabrows/reel/'+id+'/'} target="_blank" rel="noopener" aria-label={'Ver comparativa de cejas '+(i+1)+' en Instagram'}>
-<img src={'/'+(i+1)+'.jpg'} alt="Comparativa de cejas publicada por Jessica" width="337" height="543" loading="lazy"/>
-<span>Ver reel <ArrowRight size={16}/></span></a>)}
+<p>Fíjate en el inicio de las cejas, la curva del arco y las puntas. En esta clienta, el diseño dio más definición a cada zona sin perder la forma natural de sus cejas.</p>
+<p>¿Qué te gustaría cambiar de las tuyas? Cuéntame y elegimos juntas la técnica.</p>
+<div class="result-links"><a class="btn" href={cita}>Agendar mi valoración <ArrowRight size={17}/></a>
+<a href={instagram} target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ig"/></svg>Ver más resultados en Instagram</a></div></div>
+<div class="comparison">
+{['Antes','Después'].map((label,i)=><figure>
+<figcaption>{label}</figcaption>
+<img src={i?'/despues.webp':'/antes.webp'} alt={i?'Cejas de la misma clienta después de definir el arco y las puntas':'Cejas de la clienta antes del diseño'} width={i?694:620} height={i?275:246} loading="lazy"/>
+</figure>)}
 </div>
 </section>
 <section class="about split">
@@ -162,12 +177,25 @@ const negocio = {
 </div>
 </section>}
 <section id="ubicacion" class="split">
-<div><small>Ubicación</small><h2>Cómo <em>llegar</em></h2><p><MapPin size={18}/>{domicilio}<br/>{ciudad}</p><div class="map-links"><a class="btn" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino)+'&destination_place_id='+lugar} target="_blank" rel="noopener"><Navigation size={17}/>Ver rutas</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar} target="_blank" rel="noopener">Abrir en Maps</a></div></div>
+<div><small>Ubicación</small><h2>¿Dónde nos <em>encuentras?</em></h2><p class="appointment"><CalendarDays size={18}/>Te recibimos solo con cita previa.</p><p><MapPin size={18}/>{domicilio}<br/>{ciudad}</p><div class="map-links"><a class="btn" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino)+'&destination_place_id='+lugar} target="_blank" rel="noopener"><Navigation size={17}/>Ver rutas</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar} target="_blank" rel="noopener">Abrir en Maps</a></div></div>
 <iframe loading="lazy" title="Mapa de Jessica Marvilla Studio" src={'https://maps.google.com/maps?q='+destino+'&z=19&output=embed'}></iframe>
 </section>
 </main>
-<footer><img class="logo" src="/logo.png" alt="Jessica Marvilla Studio"/><a href={cita}>+52 33 1584 3753</a><a href="https://instagram.com/jessicamarvillabrows">@jessicamarvillabrows</a></footer>
-<a class="wa" href={cita} aria-label="Contactar por WhatsApp"><svg width="31" height="31" viewBox="0 0 32 32" fill="white"><path fill="none" stroke="white" stroke-width="2.3" d="M5 22.5A13 13 0 1 1 10 27.5L3 29.4Z"/><path d="M10 9q2-1 2.5.5l1.4 3q.3.6-1 2t4.6 5q.7.4 1.4-.6l1-1.2q.4-.4 1.2 0l3 1.5q.6.4 0 2t-3.6 2Q14 23 9 15q-2-4 1-6"/></svg></a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="whatsapp" viewBox="0 0 32 32" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M5 22.5A13 13 0 1 1 10 27.5L3 29.4Z"/><path d="M10 9q2-1 2.5.5l1.4 3q.3.6-1 2t4.6 5q.7.4 1.4-.6l1-1.2q.4-.4 1.2 0l3 1.5q.6.4 0 2t-3.6 2Q14 23 9 15q-2-4 1-6"/></symbol>
+</svg>
+<footer>
+<a href="#inicio"><img class="logo" src="/logo.png" alt="Jessica Marvilla Studio · Inicio"/></a>
+<div class="contacts">
+<a href="tel:+523315843753"><Phone size={19}/>+52 33 1584 3753</a>
+<a href={cita}><svg width="22" height="22" aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a>
+<a href={instagram} target="_blank" rel="noopener"><svg width="21" height="21" aria-hidden="true"><use href="#ig"/></svg>@jessicamarvillabrows</a>
+</div>
+</footer>
+<a class="wa" href={cita} aria-label="Contactar por WhatsApp"><svg width="31" height="31" aria-hidden="true"><use href="#whatsapp"/></svg></a>
 <script>
 const links=document.querySelectorAll<HTMLAnchorElement>('nav a')
 const sections=Array.from(links,link=>document.querySelector<HTMLElement>(link.hash)!)

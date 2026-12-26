@@ -12,9 +12,10 @@ import '../style.css'
 const cita='https://wa.me/523315843753?text='+encodeURIComponent('Hola, Jessica. Me gustaría agendar una cita. ¿Qué horarios tienes disponibles?')
 const domicilio='Calle Federación 2776, Colonia Jardines de Guadalupe'
 const ciudad='Guadalajara, Jalisco'
-// Google Maps registra el número 2776 en Libertad. Usar la ficha del inmueble.
+const ficha='https://maps.app.goo.gl/7N3HZWRNzm4MSHdP7'
 const destino='20.6720997,-103.2980271'
-const lugar='ChIJ-fsLVmKxKIQRfUhGkj2-szI'
+const lugar='ChIJGwO0n6GxKIQR_v2_u02_sUk'
+const mapa='https://maps.google.com/maps?cid=5310235776229834238&z=13&output=embed'
 const ventajas=[
  [HeartHandshake,'Atención personalizada','Escuchamos lo que buscas y resolvemos tus dudas antes de empezar.'],
  [Leaf,'Diseño natural','Elegimos contigo la forma y el acabado que mejor van con tus facciones.'],
@@ -80,7 +81,7 @@ const negocio = {
     '@type': 'GeoCoordinates', latitude: Number(destino.split(',')[0]),
     longitude: Number(destino.split(',')[1])
   },
-  hasMap: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar,
+  hasMap: ficha,
   makesOffer: ['Microblading','Técnica híbrida de cejas','Powder Brows','Pestañas 1x1','Acuarela Lips'].map(name=>({
     '@type':'Offer', itemOffered:{'@type':'Service',name}
   }))
@@ -177,8 +178,8 @@ const negocio = {
 </div>
 </section>}
 <section id="ubicacion" class="split">
-<div><small>Ubicación</small><h2>¿Dónde nos <em>encuentras?</em></h2><p class="appointment"><CalendarDays size={18}/>Te recibimos solo con cita previa.</p><p><MapPin size={18}/>{domicilio}<br/>{ciudad}</p><div class="map-links"><a class="btn" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino)+'&destination_place_id='+lugar} target="_blank" rel="noopener"><Navigation size={17}/>Ver rutas</a><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destino)+'&query_place_id='+lugar} target="_blank" rel="noopener">Abrir en Maps</a></div></div>
-<iframe loading="lazy" title="Mapa de Jessica Marvilla Studio" src={'https://maps.google.com/maps?q='+destino+'&z=13&output=embed'}></iframe>
+<div><small>Ubicación</small><h2>¿Dónde nos <em>encuentras?</em></h2><p class="appointment"><CalendarDays size={18}/>Te recibimos solo con cita previa.</p><p><MapPin size={18}/>{domicilio}<br/>{ciudad}</p><div class="map-links"><a class="btn" href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(marca+', '+domicilio+', '+ciudad)+'&destination_place_id='+lugar} target="_blank" rel="noopener"><Navigation size={17}/>Ver rutas</a><a href={ficha} target="_blank" rel="noopener">Abrir en Maps</a></div></div>
+<iframe loading="lazy" title="Mapa de Jessica Marvilla Studio" src={mapa}></iframe>
 </section>
 </main>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
